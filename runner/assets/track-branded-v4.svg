@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="941" height="1672" viewBox="0 0 941 1672">
+  <defs>
+    <filter id="brandGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <image href="track-v4.png" x="0" y="0" width="941" height="1672"/>
+  <g opacity=".55" filter="url(#brandGlow)">
+    <image href="BHL_Logo_Color_RU.svg" x="50" y="690" width="126" height="109"/>
+    <image href="BHL_Logo_Color_RU.svg" x="765" y="690" width="126" height="109"/>
+  </g>
+  <image href="BHL_Logo_Color_RU.svg" x="50" y="690" width="126" height="109" preserveAspectRatio="xMidYMid meet"/>
+  <image href="BHL_Logo_Color_RU.svg" x="765" y="690" width="126" height="109" preserveAspectRatio="xMidYMid meet"/>
+</svg>

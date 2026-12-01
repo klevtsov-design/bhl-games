@@ -78,11 +78,13 @@ function setState(value) {
     finger = undefined;
   }
   if (state === 'result') {
+    $('result').classList.toggle('completed', completed);
     $('result-title').textContent = completed ? 'Финиш!' : 'Заезд окончен';
     $('result-note').textContent = resultNote;
     $('result-score').textContent = number.format(Math.floor(points));
     $('result-gifts').textContent = number.format(gifts);
     $('result-ornaments').textContent = number.format(ornaments);
+    $('result-best').textContent = number.format(best);
   }
   if (state === 'cards') updateCard();
   if (running) updateHud();
@@ -398,13 +400,6 @@ async function boot() {
   $('loading').hidden = false;
   buttons.filter(button=>button.dataset.act==='start').forEach(button=>{button.disabled=true;});
   ready = await IceArt.load();
-  if (IceArt.images.title) {
-    const title = $('main-title');
-    const art = IceArt.images.title;
-    art.alt = 'Новогодний прорыв';
-    title.replaceChildren(art);
-    title.classList.add('title-loaded');
-  }
   const refresh = () => IceArt.fit(canvas);
   refresh();
   new ResizeObserver(refresh).observe(canvas);

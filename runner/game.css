@@ -13,6 +13,7 @@
 }
 * {box-sizing:border-box}
 [hidden] {display:none!important}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body {margin:0;display:grid;place-items:center;min-height:100dvh;background:radial-gradient(ellipse at 50% 34%,#193956 0%,#0a1c30 42%,#050e1a 83%)}
 #game {position:relative;isolation:isolate;width:min(100%,520px);height:100vh;height:100dvh;overflow:hidden;background:#0b2850;box-shadow:0 0 90px #000b}
 #scene {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -83,9 +84,13 @@ h2 {margin:0;font-size:clamp(24px,6.8vw,33px);letter-spacing:-.035em;font-weight
 @keyframes pop {0%{opacity:0;transform:translateY(8px) scale(.93)}20%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-13px)}}
 .result-title h2 {margin-top:8px;font-size:clamp(37px,12vw,62px);font-style:italic}
 .result-title p {max-width:38ch;text-wrap:pretty}
+#result.completed .result-title {display:none}
 .result-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:13px;text-align:center;font-size:12px;color:#d7e9f4}
 .result-stats span+span {border-left:1px solid #c3ecff42}
 .result-stats b {display:block;color:white;font-size:clamp(19px,5.7vw,27px);font-weight:850;font-variant-numeric:tabular-nums}
+.record-table {display:flex;justify-content:space-between;align-items:center;margin:-2px 0 11px;padding:7px 10px;border:1px solid #bcecff35;border-radius:11px;background:#082a4b35;color:#cfe6f3;font-size:12px}
+.record-table b {color:#dcffc1;font-variant-numeric:tabular-nums}
+.record-table strong {font-size:15px;color:white}
 .result-actions .secondary {margin-top:8px}
 .result-actions .secondary button {font-size:14px;min-height:41px}
 .gallery {display:grid;grid-template-rows:auto minmax(120px,1fr) auto auto;gap:9px;padding:var(--top) var(--pad) var(--bottom);overflow:auto;pointer-events:auto}
