@@ -1,17 +1,138 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e38"><title>Новогодний прорыв · БХЛ</title>
-<style>
-*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:#0b1528;color:#fff4dc;font:16px system-ui;display:grid;place-items:center;min-height:100dvh} main{position:relative;width:min(100vw,520px);height:100dvh;overflow:hidden;background:#162846;isolation:isolate} canvas{width:100%;height:100%;display:block;touch-action:none} header{position:absolute;inset:max(12px,env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px)) 16px auto;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none} header img{width:70px;max-height:58px;object-fit:contain} .league{font-weight:850;font-size:12px;letter-spacing:.13em;text-shadow:0 2px 6px #101e38}.glass,button,input{color:inherit;background:#102842c9;border:1px solid #d5faff66;border-radius:16px;box-shadow:inset 0 1px #ffffff28} .glass{backdrop-filter:blur(10px)} button,input{min-height:46px;font:inherit;padding:9px 14px} button{cursor:pointer;pointer-events:auto;font-weight:700} button:focus-visible,input:focus-visible{outline:2px solid #ffd78b;outline-offset:3px} .primary{background:#ffdf9a;color:#20283d;border-color:#ffe9ba} #hud{padding:10px 12px;font-variant-numeric:tabular-nums;font-weight:750;font-size:14px} #screen{position:absolute;inset:0;display:grid;align-items:end;padding:14px 16px max(16px,env(safe-area-inset-bottom),var(--tg-content-safe-area-inset-bottom,0px));pointer-events:none;overflow:auto} #panel{pointer-events:auto;padding:clamp(14px,4vw,25px);text-align:center;background:linear-gradient(145deg,#132b47ef,#10223bea)} #panel h2{margin:0;font:700 29px Georgia,serif} p{margin:8px 0 13px;color:#e0eafa;line-height:1.35} #titleArt{position:absolute;top:15%;left:5%;width:90%;height:auto;pointer-events:none;filter:drop-shadow(0 3px 4px #071326)} .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wide{grid-column:1/-1} .stats{display:flex;justify-content:center;gap:13px;font-size:14px} #extra{position:absolute;top:max(66px,calc(var(--tg-content-safe-area-inset-top,0px) + 60px));inset-inline:16px;text-align:right;font-size:13px;text-shadow:0 2px 4px #081529;pointer-events:none} #name{width:100%;margin-bottom:8px} #shareStatus{font-size:13px;margin:6px 0 0} #titleArt text{fill:#fff0c9;font-style:italic;font-weight:900} @media(max-height:570px){#titleArt{top:11%;width:73%;left:13.5%}p{margin:5px 0 8px}#panel{padding:10px}}
-</style></head>
-<body><main id="game">
-<canvas id="scene" aria-label="Ледовая трасса у Торатау"></canvas>
-<header><img id="logo" alt="БХЛ" hidden><span id="league" class="league">БХЛ · ТОРАТАУ</span><span id="hud" class="glass" hidden></span><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></header><div id="extra"></div>
-<svg id="titleArt" viewBox="0 0 400 155" role="img" aria-label="Новогодний прорыв">
-<path d="M37 67Q178 31 353 57M91 141Q209 124 320 137" fill="none" stroke="#f1ca83" stroke-width="2" stroke-linecap="round"/>
-<g transform="rotate(-7 200 75)" text-anchor="middle" font-family="Georgia,serif"><text x="192" y="58" font-size="46" textLength="317" lengthAdjust="spacingAndGlyphs">Новогодний</text><text x="200" y="118" font-size="76" textLength="281" lengthAdjust="spacingAndGlyphs">прорыв</text></g>
-<path d="M351 80q2 15 16 16q-14 3-16 16q-2-13-15-16q13-2 15-16M57 96q1 10 10 11q-9 2-10 11q-2-9-11-11q9-1 11-11" fill="#ffdb8f"/>
-</svg>
-<div id="screen"><section id="panel" class="glass" aria-label="Меню игры"></section></div>
-</main><script src="game.js"></script><script>
-if(location.protocol==='https:'){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=setupTelegram;document.head.append(s)}
-</script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07192e">
+  <title>Новогодний прорыв · БХЛ</title>
+  <link rel="icon" href="bhl-logo.png" type="image/png">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main id="game" data-screen="home">
+    <canvas id="scene" aria-label="Ледовая трасса у Торатау"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="hud" hidden>
+      <div class="hud-row">
+        <img class="hud-crest" src="bhl-logo.png" alt="БХЛ" width="46" height="40">
+        <div class="hud-counter glass">
+          <span class="count"><img src="assets/gift.webp" alt="Подарки"><b id="gifts">0</b></span>
+          <span class="count"><img src="assets/ornament.webp" alt="Игрушки"><b id="ornaments">0</b></span>
+          <span class="count score" aria-label="Очки"><b id="score">0</b></span>
+        </div>
+        <button id="pause" class="glass square" data-act="pause" aria-label="Пауза"><i class="pause-icon" aria-hidden="true"></i></button>
+      </div>
+      <div class="progress-row">
+        <div class="progress" role="progressbar" aria-label="Путь до финиша" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="progress"></i>
+        </div>
+        <span id="remaining">900 м</span>
+      </div>
+      <div id="power" class="power" hidden></div>
+    </header>
+
+    <section id="home" class="screen" aria-labelledby="main-title">
+      <div class="hero-title">
+        <img class="main-crest" src="bhl-logo.png" alt="Башкирская хоккейная лига" width="64" height="55">
+        <h1 id="main-title"><span>Новогодний</span><strong>прорыв</strong></h1>
+        <p>Праздничный заезд у Торатау</p>
+      </div>
+      <div class="home-actions">
+        <p class="home-record" id="home-record" hidden>Рекорд <b id="best">0</b></p>
+        <div class="buttons">
+          <button class="primary" data-act="start">На лёд <span aria-hidden="true">→</span></button>
+          <button class="glass" data-act="rules">Как играть</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="hint" class="glass hint" hidden><span>↔ Полосы</span><span>↑ Прыжок</span></p>
+    <div id="callout" class="callout" aria-hidden="true"></div>
+
+    <section id="rules" class="screen modal" aria-labelledby="rules-title" hidden>
+      <div class="panel glass">
+        <h2 id="rules-title">Как играть</h2>
+        <div class="rules-list">
+          <p><b aria-hidden="true">↔</b><span>Свайпни в сторону, чтобы сменить полосу.</span></p>
+          <p><b aria-hidden="true">↑</b><span>Свайпни вверх, чтобы перепрыгнуть снежный вал. Соперников и ледяные барьеры объезжай.</span></p>
+          <p><img src="assets/gift.webp" alt=""><span>Собирай подарки и игрушки. Магнит притягивает их, щит выдерживает удар, ускорение даёт больше очков.</span></p>
+        </div>
+        <p class="muted desktop-only">На клавиатуре работают стрелки и пробел.</p>
+        <div class="buttons">
+          <button class="glass" data-act="home">Назад</button>
+          <button class="primary" data-act="start">На лёд</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="paused" class="screen modal" aria-labelledby="pause-title" hidden>
+      <div class="panel glass">
+        <h2 id="pause-title">Пауза</h2>
+        <p id="pause-distance" class="muted"></p>
+        <div class="buttons">
+          <button class="glass" data-act="home">В меню</button>
+          <button class="primary" data-act="resume">Продолжить</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="screen" aria-labelledby="result-title" hidden>
+      <div class="result-title">
+        <img class="main-crest" src="bhl-logo.png" alt="БХЛ" width="58" height="50">
+        <h2 id="result-title">Финиш!</h2>
+        <p id="result-note"></p>
+      </div>
+      <div class="result-actions glass panel">
+        <div class="result-stats">
+          <span><b id="result-score">0</b>Очки</span>
+          <span><b id="result-gifts">0</b>Подарки</span>
+          <span><b id="result-ornaments">0</b>Игрушки</span>
+        </div>
+        <button class="primary full" data-act="cards">Открытка <span aria-hidden="true">→</span></button>
+        <div class="buttons secondary">
+          <button class="glass" data-act="home">В меню</button>
+          <button class="glass" data-act="start">Ещё заезд</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="screen gallery" aria-labelledby="cards-title" hidden>
+      <div class="gallery-top">
+        <button class="glass square" data-act="result" aria-label="К результату">‹</button>
+        <h2 id="cards-title">Новогодняя открытка</h2>
+      </div>
+      <div class="gallery-stage">
+        <img id="card-preview" alt="Предпросмотр новогодней открытки">
+      </div>
+      <div class="gallery-nav">
+        <button class="square glass arrow" data-act="card-prev" aria-label="Предыдущий вариант">‹</button>
+        <p class="card-caption"><span id="card-name"></span><span id="card-count"></span></p>
+        <button class="square glass arrow" data-act="card-next" aria-label="Следующий вариант">›</button>
+      </div>
+      <form class="card-form" id="card-form">
+        <label for="name">Подписать открытку</label>
+        <input id="name" name="name" type="text" placeholder="Твоё имя" maxlength="24" autocomplete="given-name" enterkeyhint="done">
+        <div class="buttons">
+          <button type="button" class="glass" data-act="save">Скачать PNG</button>
+          <button type="button" class="primary" data-act="share">Поделиться</button>
+        </div>
+        <p id="share-status" class="muted" role="status"></p>
+      </form>
+    </section>
+
+    <div id="loading" class="loading" hidden>Загружаем каток…</div>
+  </main>
+  <script src="art.js"></script>
+  <script src="cards.js"></script>
+  <script src="game.js"></script>
+  <script>
+    if (location.protocol === 'https:') {
+      const sdk = document.createElement('script');
+      sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+      sdk.onload = setupTelegram;
+      document.head.append(sdk);
+    }
+  </script>
+</body>
+</html>
