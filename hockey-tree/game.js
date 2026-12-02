@@ -309,7 +309,14 @@ function gesture(event) {
 canvas.addEventListener('pointermove',gesture);
 canvas.addEventListener('pointerup',event=>{
   gesture(event);
-  if (finger?.id===event.pointerId) finger=undefined;
+  if (finger?.id!==event.pointerId) return;
+  const box = canvas.getBoundingClientRect();
+  const relativeX = (event.clientX-box.left)/box.width;
+  if (!finger.horizontal && Math.hypot(event.clientX-finger.x,event.clientY-finger.y)<15) {
+    lane = relativeX < 1/3 ? -1 : relativeX > 2/3 ? 1 : 0;
+    moved = true;
+  }
+  finger=undefined;
 });
 for (const eventName of ['pointercancel','lostpointercapture']) {
   canvas.addEventListener(eventName,event=>{ if (finger?.id===event.pointerId) finger=undefined; });

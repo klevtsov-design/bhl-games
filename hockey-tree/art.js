@@ -5,9 +5,9 @@ const IceArt = (() => {
     gift: [.235, 0],
     blueGift: [.205, 0],
     ornament: [.135, .018],
-    barrier: [.245, 0],
-    ice: [.205, 0],
-    snow: [.195, .008],
+    barrier: [.32, 0],
+    ice: [.285, 0],
+    snow: [.25, .008],
     rival: [.266, 0],
     shield: [.128, .022],
     magnet: [.128, .022],
@@ -243,7 +243,7 @@ const IceArt = (() => {
     const u = Math.max(0, 1 - z / reach);
     const p = u * u;
     return {
-      x: width * (.5 + lane * (.032 + .293 * p)),
+      x: width * (.5 + lane * (.027 + .333 * p)),
       y: height * (rinkHorizon + (playerLine - rinkHorizon) * p),
       scale: .035 + .965 * p
     };
@@ -382,7 +382,7 @@ const IceArt = (() => {
   function athlete(key, p, lift, lean, time, alpha = 1, size = 1) {
     const sprite = images[key] || images['skate-left'];
     if (!sprite) return;
-    const w = Math.min(width * .32, height * .24) * size;
+    const w = Math.min(width * .44, height * .28) * size;
     const h = w * sprite.height / sprite.width;
     const native = nativeReflections.has(key);
     c.save();
