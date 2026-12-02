@@ -148,13 +148,6 @@ const Postcards = (() => {
   function cover(c,p,name) {
     const [w,h]=size;
     art(c,p,[0,0,w,h]);
-    if(p.art==='finish' && IceArt.images.winner){
-      const player=IceArt.images.winner;
-      const pw=w*.50, ph=pw*player.height/player.width;
-      const px=(w-pw)/2, py=550;
-      c.drawImage(player,px,py,pw,ph);
-      IceArt.crest(c,px+pw*(420+90)/1024,py+ph*(500+77.5)/1536,pw*180/1024,0,1);
-    }
     if(p.layout==='race'){
       const player=IceArt.images['skate-left'];
       if(player){
