@@ -109,7 +109,7 @@ const choose = values => values[Math.floor(Math.random()*values.length)];
 
 function generateRow(previous, z) {
   if (z === 44) {
-    return {z,safe:0,contents:[{lane:-1,type:'barrier',arrow:1},{lane:0,type:'gift'}]};
+    return {z,safe:0,contents:[{lane:-1,type:'gift'},{lane:0,type:'boost'},{lane:1,type:'barrier',arrow:-1}]};
   }
 
   const safe = choose(lanes.filter(candidate => Math.abs(candidate-previous)<=1));

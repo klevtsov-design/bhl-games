@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07192e">
   <title>Новогодний прорыв · БХЛ</title>
   <link rel="icon" href="assets/BHL_Logo_Color_RU.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="game.css?v=7">
+  <link rel="stylesheet" href="game.css?v=8">
 </head>
 <body>
   <main id="game" data-screen="home">
@@ -15,19 +15,16 @@
 
     <header id="hud" hidden>
       <div class="hud-row">
-        <img class="hud-crest" src="assets/BHL_Logo_Color_RU.svg" alt="БХЛ" width="46" height="40">
-        <div class="hud-counter glass">
-          <span class="count"><img src="assets/gift.webp" alt="Подарки"><b id="gifts">0</b></span>
-          <span class="count"><img src="assets/ornament.webp" alt="Игрушки"><b id="ornaments">0</b></span>
-          <span class="count score" aria-label="Очки"><b id="score">0</b></span>
-        </div>
-        <button id="pause" class="glass square" data-act="pause" aria-label="Пауза"><i class="pause-icon" aria-hidden="true"></i></button>
+        <div class="hud-pill"><img src="assets/hud-gift.webp" alt="Подарки"><b id="gifts">0</b></div>
+        <div class="hud-pill" aria-label="Очки"><span aria-hidden="true">🏆</span><b id="score">0</b></div>
+        <span id="ornaments" hidden>0</span>
+        <button id="pause" class="hud-pill" data-act="pause" aria-label="Пауза"><i class="pause-icon" aria-hidden="true"></i></button>
       </div>
       <div class="progress-row">
         <div class="progress" role="progressbar" aria-label="Путь до финиша" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <i id="progress"></i>
         </div>
-        <span id="remaining">900 м</span>
+        <span id="remaining" class="sr-only">900 м</span><span class="finish-flag" aria-hidden="true">🏁</span>
       </div>
       <div id="power" class="power" hidden></div>
     </header>
@@ -121,9 +118,9 @@
 
     <div id="loading" class="loading" role="status"><div class="splash"><img src="assets/BHL_Logo_Color_RU.svg" alt="БХЛ"><strong>Хоккейная ёлка</strong><span>Готовим лёд…</span></div></div>
   </main>
-  <script src="art.js?v=7"></script>
-  <script src="cards.js?v=7"></script>
-  <script src="game.js?v=7"></script>
+  <script src="art.js?v=8"></script>
+  <script src="cards.js?v=8"></script>
+  <script src="game.js?v=8"></script>
   <script>
     if (location.protocol === 'https:') {
       const sdk = document.createElement('script');

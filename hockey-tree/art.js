@@ -2,16 +2,16 @@
 
 const IceArt = (() => {
   const spriteSize = {
-    gift: [.235, 0],
-    blueGift: [.205, 0],
+    gift: [.32, 0],
+    blueGift: [.30, 0],
     ornament: [.135, .018],
-    barrier: [.32, 0],
+    barrier: [.48, 0],
     ice: [.285, 0],
     snow: [.25, .008],
     rival: [.266, 0],
     shield: [.128, .022],
     magnet: [.128, .022],
-    boost: [.153, .014]
+    boost: [.31, 0]
   };
 
   const legacyNames = [
@@ -383,7 +383,8 @@ const IceArt = (() => {
   function athlete(key, p, lift, lean, time, alpha = 1, size = 1) {
     const sprite = images[key] || images['skate-left'];
     if (!sprite) return;
-    const w = Math.min(width * .44, height * .28) * size;
+    const side = Math.min(1, Math.abs(p.x / width - .5) / nearLaneOffset);
+    const w = Math.min(width * (.68 - side * .17), height * .38) * size;
     const h = w * sprite.height / sprite.width;
     const native = nativeReflections.has(key);
     c.save();
@@ -428,9 +429,12 @@ const IceArt = (() => {
     c.shadowColor = color;
     c.shadowBlur = size * .24;
     c.beginPath();
-    c.moveTo(x - size, y - size * .24);
-    c.lineTo(x, y + size * .34);
-    c.lineTo(x + size, y - size * .24);
+    c.moveTo(x - size, y + size * .25);
+    c.lineTo(x, y - size * .34);
+    c.lineTo(x + size, y + size * .25);
+    c.stroke();
+    c.lineWidth *= .43;
+    c.strokeStyle = '#faffca';
     c.stroke();
     c.restore();
   }
@@ -442,7 +446,8 @@ const IceArt = (() => {
     halo(p.x, y, w * .88, color + '88', .92);
     if (type === 'boost') {
       const phase = (time * 4) % 1;
-      for (let i = 0; i < 3; i++) chevron(p.x, y - i * w * .28, w * .30, color, .62 + ((i + phase) % 3) * .13);
+      halo(p.x, p.y-w*.15, w*.72, '#adff6166', .8, .45);
+      for (let i = 0; i < 3; i++) chevron(p.x, p.y - w*(.06+i*.22), w*(.44-i*.06), '#aaff45', .72 + ((i + phase) % 3) * .09);
       return;
     }
     const r = w * .5;

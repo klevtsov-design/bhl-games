@@ -122,6 +122,17 @@ h2 {margin:0;font-size:clamp(24px,6.8vw,33px);letter-spacing:-.035em;font-weight
 .picture-button:hover {filter:brightness(1.17) drop-shadow(0 0 7px #c3ff71)}
 .picture-button:active {transform:translateY(3px) scale(.97)}
 .picture-button:disabled {filter:saturate(.25) brightness(.77);opacity:.65}
+#hud {inset-inline:clamp(16px,8vw,42px)}
+.hud-row {grid-template-columns:1fr 1.25fr auto;gap:clamp(8px,2.4vw,16px)}
+.hud-pill {position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:clamp(36px,9vw,54px);padding:4px 9px;border:2px solid #b8f1ff;border-radius:999px;background:linear-gradient(180deg,#66cbfb 0%,#124c86 35%,#072c64 66%,#138cc2 100%);box-shadow:inset 0 0 7px #bdefff,0 3px 6px #001c52,0 2px 6px #a5ff93;white-space:nowrap;font-size:clamp(16px,5.2vw,29px);font-style:italic;font-weight:900;text-shadow:0 2px 3px #00274f}
+.hud-pill::before {content:'';position:absolute;left:8%;top:-6px;width:50%;height:8px;border-radius:80% 130% 35% 20%;background:#f9fdff;box-shadow:inset 0 -2px #c6e8fa}
+.hud-pill b {border-left:1px solid #d5faff9a;padding-left:7px}
+.hud-pill img {width:clamp(18px,7vw,34px);height:auto}
+#pause.hud-pill {width:clamp(36px,10vw,54px);aspect-ratio:1;padding:0}
+.progress-row {position:relative;margin:15px 9% 0}
+.progress {height:13px;border:2px solid #cff9ff;box-shadow:0 0 6px #79e7ff,inset 0 0 4px #199bf0;background:#082a62}
+.progress i {background:linear-gradient(180deg,#e9ffad,#9df33a 51%,#6acb2a)}
+.progress-row .finish-flag {position:absolute;right:-5px;bottom:2px;min-width:0;font-size:23px}
 .picture-button:focus-visible {filter:brightness(1.13) drop-shadow(0 0 7px #c4eeff)}
 .home-actions .picture-button:not(:disabled) img {animation:ice-button-glint 3.8s ease-in-out infinite}
 @keyframes ice-button-glint {
