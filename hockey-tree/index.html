@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07192e">
+  <title>Новогодний прорыв · БХЛ</title>
+  <link rel="icon" href="assets/BHL_Logo_Color_RU.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game.css?v=4">
+</head>
+<body>
+  <main id="game" data-screen="home">
+    <canvas id="scene" aria-label="Ледовая трасса у Торатау"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="hud" hidden>
+      <div class="hud-row">
+        <img class="hud-crest" src="assets/BHL_Logo_Color_RU.svg" alt="БХЛ" width="46" height="40">
+        <div class="hud-counter glass">
+          <span class="count"><img src="assets/gift.webp" alt="Подарки"><b id="gifts">0</b></span>
+          <span class="count"><img src="assets/ornament.webp" alt="Игрушки"><b id="ornaments">0</b></span>
+          <span class="count score" aria-label="Очки"><b id="score">0</b></span>
+        </div>
+        <button id="pause" class="glass square" data-act="pause" aria-label="Пауза"><i class="pause-icon" aria-hidden="true"></i></button>
+      </div>
+      <div class="progress-row">
+        <div class="progress" role="progressbar" aria-label="Путь до финиша" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="progress"></i>
+        </div>
+        <span id="remaining">900 м</span>
+      </div>
+      <div id="power" class="power" hidden></div>
+    </header>
+
+    <section id="home" class="screen" aria-labelledby="main-title">
+      <h1 id="main-title" class="sr-only">Хоккейная ёлка — Новогодний прорыв</h1>
+      <div class="home-actions">
+        <p class="home-record" id="home-record" hidden>Рекорд <b id="best">0</b></p>
+        <div class="buttons">
+          <button class="picture-button" data-act="start" aria-label="Играть"><img src="assets/play.webp" alt=""></button>
+          <button class="picture-button" data-act="rules" aria-label="Правила"><img src="assets/rules.webp" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <p id="hint" class="glass hint" hidden><span>↔ Полосы</span><span>↑ Прыжок</span></p>
+    <div id="callout" class="callout" aria-hidden="true"></div>
+
+    <section id="rules" class="screen modal" aria-labelledby="rules-title" hidden>
+      <div class="panel glass">
+        <h2 id="rules-title">Как играть</h2>
+        <div class="rules-list">
+          <p><b aria-hidden="true">↔</b><span>Свайпни в сторону, чтобы сменить полосу.</span></p>
+          <p><b aria-hidden="true">↑</b><span>Свайпни вверх, чтобы перепрыгнуть снежный вал. Соперников и ледяные барьеры объезжай.</span></p>
+          <p><img src="assets/gift.webp" alt=""><span>Собирай подарки и игрушки. Магнит притягивает их, щит выдерживает удар, ускорение даёт больше очков.</span></p>
+        </div>
+        <p class="muted desktop-only">На клавиатуре работают стрелки и пробел.</p>
+        <div class="buttons">
+          <button class="glass" data-act="home">Назад</button>
+          <button class="primary" data-act="start">На лёд</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="paused" class="screen modal" aria-labelledby="pause-title" hidden>
+      <div class="panel glass">
+        <h2 id="pause-title">Пауза</h2>
+        <p id="pause-distance" class="muted"></p>
+        <div class="buttons">
+          <button class="glass" data-act="home">В меню</button>
+          <button class="primary" data-act="resume">Продолжить</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="screen" aria-labelledby="result-title" hidden>
+      <div class="result-title">
+        <img class="main-crest" src="assets/BHL_Logo_Color_RU.svg" alt="БХЛ" width="58" height="50">
+        <h2 id="result-title">Финиш!</h2>
+        <p id="result-note"></p>
+      </div>
+      <div class="result-actions glass panel">
+        <div class="result-stats">
+          <span><b id="result-score">0</b>Очки</span>
+          <span><b id="result-gifts">0</b>Подарки</span>
+          <span><b id="result-ornaments">0</b>Игрушки</span>
+        </div>
+        <div class="record-table" aria-label="Таблица рекордов">
+          <span>Таблица рекордов</span><b>#1&nbsp; <strong id="result-best">0</strong></b>
+        </div>
+        <button class="primary full" data-act="cards">Открытка <span aria-hidden="true">→</span></button>
+        <div class="buttons secondary">
+          <button class="glass" data-act="home">В меню</button>
+          <button class="glass" data-act="start">Ещё заезд</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="screen gallery" aria-labelledby="cards-title" hidden>
+      <div class="gallery-top">
+        <button class="glass square" data-act="result" aria-label="К результату">‹</button>
+        <h2 id="cards-title">Новогодняя открытка</h2>
+      </div>
+      <div class="gallery-stage">
+        <img id="card-preview" alt="Предпросмотр новогодней открытки">
+      </div>
+      <div class="gallery-nav">
+        <button class="square glass arrow" data-act="card-prev" aria-label="Предыдущий вариант">‹</button>
+        <p class="card-caption"><span id="card-name"></span><span id="card-count"></span></p>
+        <button class="square glass arrow" data-act="card-next" aria-label="Следующий вариант">›</button>
+      </div>
+      <form class="card-form" id="card-form">
+        <label for="name">Подписать открытку</label>
+        <input id="name" name="name" type="text" placeholder="Твоё имя" maxlength="24" autocomplete="given-name" enterkeyhint="done">
+        <div class="buttons">
+          <button type="button" class="glass" data-act="save">Скачать PNG</button>
+          <button type="button" class="primary" data-act="share">Поделиться</button>
+        </div>
+        <p id="share-status" class="muted" role="status"></p>
+      </form>
+    </section>
+
+    <div id="loading" class="loading" role="status"><div class="splash"><img src="assets/BHL_Logo_Color_RU.svg" alt="БХЛ"><strong>Хоккейная ёлка</strong><span>Готовим лёд…</span></div></div>
+  </main>
+  <script src="art.js?v=4"></script>
+  <script src="cards.js?v=4"></script>
+  <script src="game.js?v=4"></script>
+  <script>
+    if (location.protocol === 'https:') {
+      const sdk = document.createElement('script');
+      sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+      sdk.onload = setupTelegram;
+      document.head.append(sdk);
+    }
+  </script>
+</body>
+</html>
