@@ -56,7 +56,8 @@ const IceArt = (() => {
   let surface, c, width = 1, height = 1;
   let trackPlate, finishPlate, homePlate;
   const reach = 150;
-  const rinkHorizon = .380, playerLine = .904;
+  const rinkHorizon = .380, playerLine = .856;
+  const nearLaneOffset = .416;
   const playerAnchorX = .5, playerAnchorY = .98;
   const poseSequence = [
     'skate-left', 'skate-left-2', 'skate-cross', 'skate-cross-2',
@@ -243,7 +244,7 @@ const IceArt = (() => {
     const u = Math.max(0, 1 - z / reach);
     const p = u * u;
     return {
-      x: width * (.5 + lane * (.027 + .333 * p)),
+      x: width * (.5 + lane * (.027 + (nearLaneOffset - .027) * Math.min(1, p))),
       y: height * (rinkHorizon + (playerLine - rinkHorizon) * p),
       scale: .035 + .965 * p
     };
