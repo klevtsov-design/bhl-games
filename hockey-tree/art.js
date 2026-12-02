@@ -5,9 +5,9 @@ const IceArt = (() => {
     gift: [.235, 0],
     blueGift: [.205, 0],
     ornament: [.135, .018],
-    barrier: [.475, 0],
-    ice: [.285, 0],
-    snow: [.225, .014],
+    barrier: [.245, 0],
+    ice: [.205, 0],
+    snow: [.195, .008],
     rival: [.266, 0],
     shield: [.128, .022],
     magnet: [.128, .022],
@@ -56,7 +56,7 @@ const IceArt = (() => {
   let surface, c, width = 1, height = 1;
   let trackPlate, finishPlate, homePlate;
   const reach = 150;
-  const rinkHorizon = .488, playerLine = .904;
+  const rinkHorizon = .380, playerLine = .904;
   const playerAnchorX = .5, playerAnchorY = .98;
   const poseSequence = [
     'skate-left', 'skate-left-2', 'skate-cross', 'skate-cross-2',
@@ -180,7 +180,7 @@ const IceArt = (() => {
     if (!image) return;
     const ratio = image.width / image.height;
     const ideal = targetWidth / targetHeight;
-    if (ratio > ideal) {
+    if (ratio > ideal && image !== images.track && image !== images.home && image !== images.finish) {
       const sourceWidth = Math.min(image.width, image.height * ideal);
       context.drawImage(image, (image.width - sourceWidth) * cropBias, 0,
         sourceWidth, image.height, 0, 0, targetWidth, targetHeight);
@@ -201,19 +201,21 @@ const IceArt = (() => {
     const source = images[name];
     const ratio = source ? source.width / source.height : 1;
     const ideal = width / height;
-    const cropScale = source && ratio > ideal ? Math.min(1, ideal / ratio) : 1;
+    const cropScale = 1;
     const px = v => (v - .5 + cropScale / 2) / cropScale * width;
     if (name === 'track') {
-      crest(context, px(.106), height * .413, width * .075, 0, .98);
-      crest(context, px(.894), height * .413, width * .075, 0, .98);
+      for (const [x, y, w, tilt] of [
+        [.119, .440, .078, -.23], [.881, .440, .078, .23],
+        [.298, .406, .049, -.23], [.702, .406, .049, .23]
+      ]) crest(context, px(x), height * y, width * w, tilt, .99);
     }
     if (name === 'finish') {
       for (const [x, y, w, angle] of finishMarks) crest(context, px(x), height * y, width * w, angle, .96);
     }
     if (name === 'home') {
       crest(context, px(.506), height * .506, width * .14, 0, .98);
-      crest(context, px(.058), height * .370, width * .082, 0, .96);
-      crest(context, px(.835), height * .370, width * .082, 0, .96);
+      crest(context, px(.082), height * .394, width * .072, -.22, .97);
+      crest(context, px(.918), height * .394, width * .072, .22, .97);
     }
     return layer;
   }
@@ -241,7 +243,7 @@ const IceArt = (() => {
     const u = Math.max(0, 1 - z / reach);
     const p = u * u;
     return {
-      x: width * (.5 + lane * .245 * p),
+      x: width * (.5 + lane * (.032 + .293 * p)),
       y: height * (rinkHorizon + (playerLine - rinkHorizon) * p),
       scale: .035 + .965 * p
     };
@@ -380,7 +382,7 @@ const IceArt = (() => {
   function athlete(key, p, lift, lean, time, alpha = 1, size = 1) {
     const sprite = images[key] || images['skate-left'];
     if (!sprite) return;
-    const w = Math.min(width * .54, height * .30) * size;
+    const w = Math.min(width * .32, height * .24) * size;
     const h = w * sprite.height / sprite.width;
     const native = nativeReflections.has(key);
     c.save();

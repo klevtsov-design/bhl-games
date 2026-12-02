@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07192e">
   <title>Новогодний прорыв · БХЛ</title>
   <link rel="icon" href="assets/BHL_Logo_Color_RU.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="game.css?v=4">
+  <link rel="stylesheet" href="game.css?v=5">
 </head>
 <body>
   <main id="game" data-screen="home">
@@ -44,14 +44,13 @@
     </section>
 
     <p id="hint" class="glass hint" hidden><span>↔ Полосы</span><span>↑ Прыжок</span></p>
-    <div id="callout" class="callout" aria-hidden="true"></div>
 
     <section id="rules" class="screen modal" aria-labelledby="rules-title" hidden>
       <div class="panel glass">
         <h2 id="rules-title">Как играть</h2>
         <div class="rules-list">
           <p><b aria-hidden="true">↔</b><span>Свайпни в сторону, чтобы сменить полосу.</span></p>
-          <p><b aria-hidden="true">↑</b><span>Свайпни вверх, чтобы перепрыгнуть снежный вал. Соперников и ледяные барьеры объезжай.</span></p>
+          <p><b aria-hidden="true">↑</b><span>Свайпни вверх, чтобы перепрыгнуть снежный вал. Ледяные барьеры объезжай.</span></p>
           <p><img src="assets/gift.webp" alt=""><span>Собирай подарки и игрушки. Магнит притягивает их, щит выдерживает удар, ускорение даёт больше очков.</span></p>
         </div>
         <p class="muted desktop-only">На клавиатуре работают стрелки и пробел.</p>
@@ -122,9 +121,9 @@
 
     <div id="loading" class="loading" role="status"><div class="splash"><img src="assets/BHL_Logo_Color_RU.svg" alt="БХЛ"><strong>Хоккейная ёлка</strong><span>Готовим лёд…</span></div></div>
   </main>
-  <script src="art.js?v=4"></script>
-  <script src="cards.js?v=4"></script>
-  <script src="game.js?v=4"></script>
+  <script src="art.js?v=5"></script>
+  <script src="cards.js?v=5"></script>
+  <script src="game.js?v=5"></script>
   <script>
     if (location.protocol === 'https:') {
       const sdk = document.createElement('script');

@@ -16,8 +16,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const hazardNames = {
   barrier:'На пути оказался фан-барьер.',
   ice:'Столкновение с ледяным заграждением.',
-  snow:'Под коньками оказался снежный вал.',
-  rival:'Столкновение с соперником.'
+  snow:'Под коньками оказался снежный вал.'
 };
 
 let state = 'home', travel = 0, elapsed = 0, speed = 0, stride = 0, points = 0;
@@ -67,8 +66,6 @@ function setState(value) {
   const running = state === 'run';
   $('hud').hidden = !running;
   $('hint').hidden = !running || elapsed > 4.7 || moved;
-  $('callout').classList.remove('pop');
-  $('callout').textContent = '';
   if (state === 'home') {
     $('home-record').hidden = best === 0;
     $('best').textContent = number.format(best);
@@ -117,13 +114,12 @@ function generateRow(previous, z) {
 
   const safe = choose(lanes.filter(candidate => Math.abs(candidate-previous)<=1));
   const others = lanes.filter(candidate => candidate !== safe);
-  const hazards = z < 140 ? ['barrier','ice','snow'] : ['barrier','ice','snow','rival','rival'];
+  const hazards = ['barrier','ice','snow'];
   const blocked = choose(others);
   const contents = [{lane:blocked,type:choose(hazards),arrow:Math.sign(safe-blocked)}];
   const third = others.find(candidate => candidate !== blocked);
   if (z > 130 && Math.random() < .54) {
-    const choices = contents[0].type==='rival' ? hazards.slice(0,3) : hazards;
-    contents.push({lane:third,type:choose(choices),arrow:Math.sign(safe-third)});
+    contents.push({lane:third,type:choose(hazards),arrow:Math.sign(safe-third)});
   } else if (z > 83 && Math.random() < .47) {
     contents.push({lane:third,type:'ornament'});
   }
@@ -161,14 +157,6 @@ function buzz(effect) {
   } catch {}
 }
 
-function message(text) {
-  const callout = $('callout');
-  callout.classList.remove('pop');
-  callout.textContent = text;
-  void callout.offsetWidth;
-  callout.classList.add('pop');
-}
-
 function resolveItem(item) {
   const offset = Math.abs(item.lane-slide);
   const kind = item.type;
@@ -178,7 +166,6 @@ function resolveItem(item) {
       shield = false;
       item.hit = true;
       IceArt.burst(item.lane,'ornament',clock);
-      message('Щит принял удар');
       return true;
     }
     item.hit = true;
@@ -186,7 +173,6 @@ function resolveItem(item) {
     lateralSpeed += slide <= item.lane ? -1.6 : 1.6;
     points = Math.max(0, points - 35);
     IceArt.burst(item.lane, 'ornament', clock);
-    message('Удар · потеря скорости');
     buzz('warning');
     return true;
   }
@@ -201,13 +187,10 @@ function resolveItem(item) {
     points+=50;
   } else if (kind==='shield') {
     shield=true;
-    message('Щит активен');
   } else if (kind==='magnet') {
     magnet=elapsed+7;
-    message('Магнит · 7 сек');
   } else {
     boost=elapsed+5;
-    message('Ускорение · 5 сек');
   }
   IceArt.burst(item.lane,kind,clock);
   if (collectable) buzz('collect');
@@ -285,7 +268,7 @@ function frame(now) {
   if (state==='finish' && finishElapsed>1.78) setState('result');
   const iterator = demo ? entry : rows;
   const items = iterator.flatMap(row=>row.contents.map(item=>({item,z:row.z-(demo?0:travel)})));
-  items.sort((a,b)=>(b.item.type==='rival'?b.z*1.32:b.z)-(a.item.type==='rival'?a.z*1.32:a.z));
+  items.sort((a,b) => b.z - a.z);
   const moving = state==='run';
   const smooth = reveal*reveal*(3-2*reveal);
   IceArt.paint({
@@ -308,9 +291,19 @@ function gesture(event) {
   if (finger?.id!==event.pointerId) return;
   const dx=event.clientX-finger.x,dy=event.clientY-finger.y;
   if (Math.max(Math.abs(dx),Math.abs(dy))<21) return;
-  finger=undefined;
-  if (Math.abs(dx)>=Math.abs(dy)) move(dx<0?'left':'right');
-  else if (dy<0) move('up');
+  if (Math.abs(dx)>=Math.abs(dy)) {
+    const step = Math.max(34, canvas.clientWidth * .16);
+    if (finger.horizontal && Math.abs(dx)<step) return;
+    const direction = dx<0 ? 'left' : 'right';
+    const count = Math.max(1, Math.floor(Math.abs(dx)/step));
+    for (let i=0; i<Math.min(2,count); i++) move(direction);
+    finger.x = event.clientX;
+    finger.y = event.clientY;
+    finger.horizontal = true;
+  } else if (dy<0 && !finger.horizontal) {
+    finger=undefined;
+    move('up');
+  }
 }
 
 canvas.addEventListener('pointermove',gesture);

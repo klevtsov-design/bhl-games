@@ -121,6 +121,13 @@ h2 {margin:0;font-size:clamp(24px,6.8vw,33px);letter-spacing:-.035em;font-weight
 .picture-button img {width:100%;height:auto;display:block}
 .picture-button:hover {filter:brightness(1.17) drop-shadow(0 0 7px #c3ff71)}
 .picture-button:active {transform:translateY(3px) scale(.97)}
+.picture-button:disabled {filter:saturate(.25) brightness(.77);opacity:.65}
+.picture-button:focus-visible {filter:brightness(1.13) drop-shadow(0 0 7px #c4eeff)}
+.home-actions .picture-button:not(:disabled) img {animation:ice-button-glint 3.8s ease-in-out infinite}
+@keyframes ice-button-glint {
+  0%, 62%, 100% {filter:drop-shadow(0 1px 2px #6dd6ff22)}
+  78% {filter:drop-shadow(0 1px 8px #9eeaffbb)}
+}
 @media (hover:none){.desktop-only {display:none}}
 @media (max-height:660px) {
   .hero-title,.result-title {top:calc(var(--top) + 2px)}
